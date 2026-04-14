@@ -1,0 +1,386 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORZA GARAGE CWB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,400;0,600;1,400;1,700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="cur"></div>
+    <div id="cdot"></div>
+    <div id="bgw"><div id="bgg"></div></div>
+    <div class="cd tl"></div><div class="cd tr"></div><div class="cd bl"></div><div class="cd br"></div>
+    <div id="overlay" onclick="closeCart()"></div>
+
+    <div id="cartpanel">
+        <div class="cphead">
+            <h2>🛒 Meu Pedido</h2>
+            <button class="cpclose" onclick="closeCart()">✕</button>
+        </div>
+        <div class="cpbody" id="cartbody">
+            <div class="cpempty" id="cartempty">
+                <div class="ico">🏎️</div>
+                <div>NENHUM SERVIÇO<br>SELECIONADO</div>
+            </div>
+        </div>
+        <div class="cpfoot">
+            <div class="cptotal">
+                <span class="cptotal-label">Estimativa Total</span>
+                <span class="cptotal-val" id="carttotal">R$ 0</span>
+            </div>
+            <div class="ctnote">* Preços sujeitos a análise presencial do veículo. Valores indicativos.</div>
+            <button id="ctabtn" onclick="sendWhatsApp()" disabled>
+                🚗 PRESS [START] · AGENDAR NO WHATSAPP
+            </button>
+        </div>
+    </div>
+
+    <div id="app">
+        <header id="top">
+            <div>
+                <div class="blogo">Forza Garage CWB</div>
+                <div class="bsub">@FORZAGARAGECWB · Curitiba</div>
+            </div>
+            <div class="topright">
+                <div class="hitem hstat">
+                    <div class="sdot" id="sdot"></div>
+                    <span class="stxt" id="stxt"></span>
+                </div>
+                <div id="cartbadge" onclick="openCart()">
+                    🛒 PEDIDO <span id="cartcount">0</span>
+                </div>
+            </div>
+        </header>
+
+        <nav id="nav">
+            <button class="ntab on" data-t="b" onclick="sw(this)"><span class="nn">01</span>BAJA SAND</button>
+            <button class="ntab" data-t="c" onclick="sw(this)"><span class="nn">02</span>CANYON STREET</button>
+            <button class="ntab" data-t="v" onclick="sw(this)"><span class="nn">03</span>VULCANO SHINE</button>
+            <button class="ntab" data-t="h" onclick="sw(this)"><span class="nn">04</span>HORIZON PEAK</button>
+            <button class="ntab" data-t="e" onclick="sw(this)"><span class="nn">05</span>FESTIVAL ELITE</button>
+            <button class="ntab" data-t="p" onclick="sw(this)"><span class="nn">06</span>POLIMENTOS</button>
+            <button class="ntab" data-t="g" onclick="sw(this)"><span class="nn">07</span>VITRIFICAÇÃO</button>
+            <button class="ntab" data-t="x" onclick="sw(this)"><span class="nn">08</span>ADICIONAIS</button>
+        </nav>
+
+        <main id="main">
+
+            <section class="sv on" id="vb">
+                <div class="sh">
+                    <div class="sbdg">SERVIÇO 01 · LAVAGEM CONVENCIONAL</div>
+                    <div class="stit" id="tb">BAJA SAND</div>
+                    <div class="stag">Ideal para dia-a-dia e manutenção frequente. Custo-benefício máximo com proteção básica garantida.</div>
+                </div>
+                <div class="cg">
+                    <div class="card">
+                        <div class="clbl">Selecione o Porte do Veículo</div>
+                        <div class="pg" id="pg-baja">
+                            <div class="pc" onclick="selSize('baja','P',110)" data-id="baja-P"><span class="pcl">P</span><span class="ppr">110</span><span class="pcu">R$</span></div>
+                            <div class="pc" onclick="selSize('baja','M',130)" data-id="baja-M"><span class="pcl">M</span><span class="ppr">130</span><span class="pcu">R$</span></div>
+                            <div class="pc" onclick="selSize('baja','G',160)" data-id="baja-G"><span class="pcl">G</span><span class="ppr">160</span><span class="pcu">R$</span></div>
+                            <div class="pc" onclick="selSize('baja','GG',200)" data-id="baja-GG"><span class="pcl">GG</span><span class="ppr">200</span><span class="pcu">R$</span></div>
+                            <div class="pc" onclick="selSize('baja','XG',270)" data-id="baja-XG"><span class="pcl">XG</span><span class="ppr">270</span><span class="pcu">R$</span></div>
+                        </div>
+                        <button class="selbtn" id="btn-baja" onclick="addService('baja')">+ ADICIONAR AO PEDIDO</button>
+                    </div>
+                    <div class="card">
+                        <div class="clbl">Inclui no Serviço</div>
+                        <ul class="sl">
+                            <li>Pré-lavagem completa</li>
+                            <li>Lavagem técnica</li>
+                            <li>Higienização simples interna</li>
+                            <li>Aspiração interna</li>
+                            <li>Pretinho (plásticos externos)</li>
+                            <li>Cera básica — opcional +R$15</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sv" id="vc">
+                <div class="sh">
+                    <div class="sbdg">SERVIÇO 02 · LAVAGEM INTERMEDIÁRIA</div>
+                    <div class="stit" id="tc">CANYON STREET</div>
+                    <div class="stag">Ideal para manutenção de cera e vitrificação. Cera de carnaúba com 120 dias de proteção garantida.</div>
+                </div>
+                <div class="cg">
+                    <div class="card">
+                        <div class="clbl">Selecione o Porte do Veículo</div>
+                        <div class="pg" id="pg-canyon">
+                            <div class="pc" onclick="selSize('canyon','P',180)" data-id="canyon-P"><span class="pcl">P</span><span class="ppr">180</span><span class="pcu">R$</span></div>
+                            <div class="pc" onclick="selSize('canyon','M',200)" data-id="canyon-M"><span class="pcl">M</span><span class="ppr">200</span><span class="pcu">R$</span></div>
+                            <div class="pc" onclick="selSize('canyon','G',230)" data-id="canyon-G"><span class="pcl">G</span><span class="ppr">230</span><span class="pcu">R$</span></div>
+                            <div class="pc" onclick="selSize('canyon','GG',260)" data-id="canyon-GG"><span class="pcl">GG</span><span class="ppr">260</span><span class="pcu">R$</span></div>
+                            <div class="pc" onclick="selSize('canyon','XG',400)" data-id="canyon-XG"><span class="pcl">XG</span><span class="ppr">400</span><span class="pcu">R$</span></div>
+                        </div>
+                        <button class="selbtn" id="btn-canyon" onclick="addService('canyon')">+ ADICIONAR AO PEDIDO</button>
+                    </div>
+                    <div class="card">
+                        <div class="clbl">Inclui no Serviço</div>
+                        <ul class="sl">
+                            <li>Lavagem técnica profissional</li>
+                            <li>Detalhamento intermediário</li>
+                            <li>Remoção chuva ácida nos vidros — +R$30</li>
+                            <li>Cera de carnaúba — 120 dias de proteção</li>
+                            <li>Hidratação de plásticos externos e internos</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sv" id="vv">
+                <div class="sh">
+                    <div class="sbdg">SERVIÇO 03 · DESCONTAMINAÇÃO PREMIUM</div>
+                    <div class="stit" id="tv">VULCANO SHINE</div>
+                    <div class="stag">Descontaminação profunda e proteção extrema de até 12 meses. Clay Bar + cera híbrida.</div>
+                </div>
+                <div class="cg">
+                    <div class="card">
+                        <div class="clbl">Investimento</div>
+                        <div class="ps"><span class="psf">A partir de</span><span class="psm">R$ 349,90</span></div>
+                        <div class="nota">Cera híbrida · proteção de até 12 meses</div>
+                        <button class="selbtn" id="btn-vulcano" onclick="addServiceFixed('vulcano','VULCANO SHINE','Descontaminação + Clay Bar + Cera Híbrida 12 meses',349.90)">+ ADICIONAR AO PEDIDO</button>
+                    </div>
+                    <div class="card">
+                        <div class="clbl">Inclui no Serviço</div>
+                        <ul class="sl">
+                            <li>Descontaminação ferrosa de pintura</li>
+                            <li>Aplicação de Clay Bar completo</li>
+                            <li>Remoção de piche (tar removal)</li>
+                            <li>Limpeza bactericida de console interno</li>
+                            <li>Cera híbrida — proteção até 12 meses</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sv" id="vh">
+                <div class="sh">
+                    <div class="sbdg">SERVIÇO 04 · FULL DETAILING LUXURY</div>
+                    <div class="stit" id="th">HORIZON PEAK</div>
+                    <div class="stag">Topo da montanha. Full detailing interno, higienização a vapor e polimento técnico de proteção premium.</div>
+                </div>
+                <div class="cg">
+                    <div class="card">
+                        <div class="clbl">Investimento</div>
+                        <div class="ps"><span class="psf">A partir de</span><span class="psm">R$ 579,90</span></div>
+                        <div class="nota">Inclui proteção de vidros premium com repelência d'água</div>
+                        <button class="selbtn" id="btn-horizon" onclick="addServiceFixed('horizon','HORIZON PEAK','Full Detailing + Vapor + Polimento Técnico + Vidros Premium',579.90)">+ ADICIONAR AO PEDIDO</button>
+                    </div>
+                    <div class="card">
+                        <div class="clbl">Inclui no Serviço</div>
+                        <ul class="sl">
+                            <li>Full detailing interno completo</li>
+                            <li>Higienização a vapor</li>
+                            <li>Polimento técnico de proteção</li>
+                            <li>Limpeza técnica de motor</li>
+                            <li>Proteção de vidros premium (repelência d'água)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sv" id="ve">
+                <div class="sh">
+                    <div class="sbdg">SERVIÇO 05 · BOSS FINAL · COMPLETE IMMERSION</div>
+                    <div class="stit" id="te">FESTIVAL ELITE</div>
+                    <div class="stag">Complete Immersion — full detailing + polimento comercial + proteção 6 meses. O teto máximo da Forza Garage.</div>
+                </div>
+                <div class="cg">
+                    <div class="card">
+                        <div class="clbl">Selecione o Porte</div>
+                        <div class="pg" id="pg-elite" style="grid-template-columns:repeat(2,1fr)">
+                            <div class="pc" onclick="selSize('elite','P/M',1149.90)" data-id="elite-P/M"><span class="pcl" style="font-size:14px">P/M</span><span class="ppr">1.149,90</span><span class="pcu">R$</span></div>
+                            <div class="pc" onclick="selSize('elite','G/GG',1299.90)" data-id="elite-G/GG"><span class="pcl" style="font-size:14px">G/GG</span><span class="ppr">1.299,90</span><span class="pcu">R$</span></div>
+                        </div>
+                        <div class="nota">XG: consulte disponibilidade</div>
+                        <button class="selbtn" id="btn-elite" onclick="addService('elite')">+ ADICIONAR AO PEDIDO</button>
+                    </div>
+                    <div class="card">
+                        <div class="clbl">Inclui no Serviço</div>
+                        <ul class="sl">
+                            <li>Pré-lavagem + Lavagem técnica completa</li>
+                            <li>Detalhamento de rodas e pinças</li>
+                            <li>Descontaminação profunda</li>
+                            <li>Polimento comercial</li>
+                            <li>Proteção 6 meses completa</li>
+                        </ul>
+                    </div>
+
+                    <div class="card cfw">
+                        <div class="clbl">Adicional Exclusivo · Vitrificação</div>
+                        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px;background:linear-gradient(135deg,rgba(212,175,55,.1),rgba(212,175,55,.02));border:1px solid rgba(212,175,55,.25);margin-bottom:14px">
+                            <div>
+                                <div style="font-family:'Archivo Black',sans-serif;font-size:clamp(14px,2.5vw,24px);font-style:italic;text-transform:uppercase;color:#D4AF37;text-shadow:0 0 24px rgba(212,175,55,.5)">⚡ Vitrificação disponível</div>
+                                <div style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.18em;color:rgba(255,255,255,.38);margin-top:4px">VER ABA VITRIFICAÇÃO PARA DETALHES</div>
+                            </div>
+                            <div style="font-family:'Share Tech Mono',monospace;font-size:12px;color:rgba(255,255,255,.5)">De <b style="color:#D4AF37">R$ 1.299,90</b> a <b style="color:#D4AF37">R$ 2.499,90</b></div>
+                        </div>
+                        <div class="cmp" id="cmpS">
+                            <div class="cbef">✕ ANTES · RISCOS &amp; OPACIDADE</div>
+                            <div class="caft" id="cmpA">✦ DEPOIS · BRILHO ESPELHO</div>
+                            <div class="chd" id="cmpH"></div>
+                            <div class="chnt">← ARRASTE PARA COMPARAR →</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sv" id="vp">
+                <div class="sh">
+                    <div class="sbdg">SERVIÇO 06 · POLIMENTOS & PROTEÇÃO</div>
+                    <div class="stit" id="tp">POLIMENTOS</div>
+                    <div class="stag">Do comercial ao técnico — restaure a pintura, remova imperfeições e proteja com overcoating ou enceramento profissional.</div>
+                </div>
+                <div class="nota" style="margin-bottom:20px">⚠️ Se a pintura estiver queimada ou desgastada, o polimento não consegue reverter o dano.</div>
+                <div class="cg">
+                    <div class="optcard" onclick="toggleOpt(this,'pol-tecnico','Polimento Técnico',899.90)">
+                        <div class="obdg">CORREÇÃO PROFUNDA</div>
+                        <div class="oname">Polimento Técnico</div>
+                        <div class="odesc">Corrige imperfeições profundas na pintura: riscos, manchas e oxidação, restaurando o brilho original da fábrica.</div>
+                        <div class="oprice">A partir de R$ 899,90</div>
+                    </div>
+                    <div class="optcard" onclick="toggleOpt(this,'pol-comercial','Polimento Comercial',449.90)">
+                        <div class="obdg">REALCE DE BRILHO</div>
+                        <div class="oname">Polimento Comercial</div>
+                        <div class="odesc">Técnica mais rápida focada em realçar o brilho da pintura sem necessariamente corrigir todos os defeitos.</div>
+                        <div class="oprice">A partir de R$ 449,90</div>
+                    </div>
+                    <div class="optcard" onclick="toggleOpt(this,'overcoating','Overcoating',559.90)">
+                        <div class="obdg">PROTEÇÃO AVANÇADA</div>
+                        <div class="oname">Overcoating</div>
+                        <div class="odesc">Camada de proteção sobre a pintura polida. Mantém brilho por mais tempo, protege contra sujeira, riscos leves e raios UV. Facilita a limpeza futura.</div>
+                        <div class="oprice">A partir de R$ 559,90</div>
+                    </div>
+                    <div class="optcard" onclick="toggleOpt(this,'enceramento','Enceramento Técnico',139.90)">
+                        <div class="obdg">ACABAMENTO PROFISSIONAL</div>
+                        <div class="oname">Enceramento Técnico</div>
+                        <div class="odesc">Aplicação com politriz e cera de carnaúba em pasta. Protege contra sujeira, água e raios UV, realça o brilho e facilita futuras limpezas.</div>
+                        <div class="oprice">A partir de R$ 139,90</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sv" id="vg">
+                <div class="sh">
+                    <div class="sbdg">SERVIÇO 07 · VITRIFICAÇÃO CERÂMICA</div>
+                    <div class="stit" id="tg">VITRIFICAÇÃO</div>
+                    <div class="stag">Proteção cerâmica de longa duração. Ao fechar qualquer pacote, a 1ª lavagem convencional externa é cortesia — válido até 30 dias após cura.</div>
+                </div>
+                <div class="nota" style="margin-bottom:20px">A durabilidade depende dos cuidados e manutenções. Quanto mais frequentes as limpezas e manutenção da pintura, maior a durabilidade do brilho e da proteção.</div>
+                <div class="cg">
+                    <div class="optcard" onclick="toggleOpt(this,'vitri-5h','Vitrificação 5H — Proteção até 1 ano',1299.90)">
+                        <div class="obdg">ATÉ 1 ANO</div>
+                        <div class="oname">Vitrificação 5H</div>
+                        <div class="odesc">Proteção cerâmica de entrada com duração de até 1 ano. Brilho profundo e proteção contra elementos externos.</div>
+                        <div class="oprice">A partir de R$ 1.299,90</div>
+                    </div>
+                    <div class="optcard" onclick="toggleOpt(this,'vitri-7h','Vitrificação 7H — Proteção até 2 anos',1949.90)">
+                        <div class="obdg">ATÉ 2 ANOS</div>
+                        <div class="oname">Vitrificação 7H</div>
+                        <div class="odesc">Camada cerâmica de maior espessura com durabilidade de até 2 anos. Resistência superior a agentes químicos e UV.</div>
+                        <div class="oprice">A partir de R$ 1.949,90</div>
+                    </div>
+                    <div class="optcard cfw" onclick="toggleOpt(this,'vitri-10h','Vitrificação 10H — Proteção 3 a 5 anos',2499.90)">
+                        <div class="obdg">3 A 5 ANOS · PREMIUM</div>
+                        <div class="oname">Vitrificação 10H ⚡</div>
+                        <div class="odesc">A proteção máxima disponível. Camada cerâmica premium de 10H com durabilidade de 3 a 5 anos. Brilho espelho permanente, resistência extrema a riscos, sujeira, UV e agentes químicos.</div>
+                        <div class="oprice">A partir de R$ 2.499,90</div>
+                        <div class="cmp" id="cmpS2" style="margin-top:12px">
+                            <div class="cbef">✕ ANTES · RISCOS &amp; OPACIDADE</div>
+                            <div class="caft" id="cmpA2">✦ DEPOIS · BRILHO ESPELHO</div>
+                            <div class="chd" id="cmpH2"></div>
+                            <div class="chnt">← ARRASTE PARA COMPARAR →</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sv" id="vx">
+                <div class="sh">
+                    <div class="sbdg">SERVIÇO 08 · ADICIONAIS</div>
+                    <div class="stit" id="tx">ADICIONAIS</div>
+                    <div class="stag">Sujeito a análise do veículo presencialmente para repassar o valor com exatidão. Selecione os adicionais que desejar.</div>
+                </div>
+                <div class="card cfw" style="margin-bottom:0">
+                    <div class="clbl">Selecione os Adicionais</div>
+                    <div class="ag">
+                        <div class="ai" onclick="toggleAd(this,'Higienização dos Bancos de Tecido',279)">
+                            <span class="an">Higienização dos Bancos de Tecido</span>
+                            <span class="ap">A partir de R$ 279,00</span>
+                        </div>
+                        <div class="ai" onclick="toggleAd(this,'Higienização e Hidratação do Couro',169.90)">
+                            <span class="an">Higienização e Hidratação do Couro</span>
+                            <span class="ap">A partir de R$ 169,90</span>
+                        </div>
+                        <div class="ai" onclick="toggleAd(this,'Limpeza Básica do Motor',130)">
+                            <span class="an">Limpeza Básica do Motor</span>
+                            <span class="ap">A partir de R$ 130,00</span>
+                        </div>
+                        <div class="ai" onclick="toggleAd(this,'Lavagem Técnica de Motor',249.90)">
+                            <span class="an">Lavagem Técnica de Motor</span>
+                            <span class="ap">A partir de R$ 249,90</span>
+                        </div>
+                        <div class="ai" onclick="toggleAd(this,'Revitalização de Farol',169.90)">
+                            <span class="an">Revitalização de Farol</span>
+                            <span class="ap">A partir de R$ 169,90</span>
+                        </div>
+                        <div class="ai" onclick="toggleAd(this,'Restauração de Farol',279.90)">
+                            <span class="an">Restauração de Farol</span>
+                            <span class="ap">A partir de R$ 279,90</span>
+                        </div>
+                        <div class="ai" onclick="toggleAd(this,'Remoção de Piche',50)">
+                            <span class="an">Remoção de Piche</span>
+                            <span class="ap">A partir de R$ 50,00</span>
+                        </div>
+                        <div class="ai" onclick="toggleAd(this,'Cristalização de Vidros (veículo completo)',109.90)">
+                            <span class="an">Cristalização de Vidros (veículo completo)</span>
+                            <span class="ap">A partir de R$ 109,90</span>
+                        </div>
+                        <div class="ai" onclick="toggleAd(this,'Cristalização de Vidros (somente retrovisores)',35)">
+                            <span class="an">Cristalização — Somente Retrovisores</span>
+                            <span class="ap">R$ 35,00</span>
+                        </div>
+                        <div class="ai" onclick="toggleAd(this,'Desmontagem de Porta / Plásticos Internos / Console',40)">
+                            <span class="an">Desmontagem Porta / Plásticos / Console</span>
+                            <span class="ap">A partir de R$ 40,00</span>
+                        </div>
+                        <div class="ai" onclick="toggleAd(this,'Higienização de Forro de Teto',45)">
+                            <span class="an">Higienização de Forro de Teto</span>
+                            <span class="ap">A partir de R$ 45,00</span>
+                        </div>
+                        <div class="ai" onclick="toggleAd(this,'Cera Básica',15)">
+                            <span class="an">Cera Básica</span>
+                            <span class="ap">R$ 15,00</span>
+                        </div>
+                        <div class="ai" onclick="toggleAd(this,'Remoção de Chuva Ácida nos Vidros',30)">
+                            <span class="an">Remoção de Chuva Ácida nos Vidros</span>
+                            <span class="ap">R$ 30,00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer id="fhud">
+        <div class="fd">
+            <div class="fi hl" id="fst"></div>
+            <div class="fi">🕒 TER–SEX: 9h–18h30</div>
+            <div class="fi">SÁB: 10h–17h</div>
+            <div class="fi">DOM: 14h–16h30</div>
+            <div class="fi rd">SEG: FECHADO</div>
+            <div class="fi hl">📍 CWB</div>
+        </div>
+        <button id="fctabtn" onclick="openCart()">
+            🛒 VER PEDIDO &amp; AGENDAR
+        </button>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
